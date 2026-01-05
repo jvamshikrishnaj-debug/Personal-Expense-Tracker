@@ -1,0 +1,358 @@
+:root {
+    --primary: #6366f1;
+    --secondary: #a855f7;
+    --accent: #f43f5e;
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --card-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff;
+    --text-dim: #94a3b8;
+}
+
+body.light-mode {
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text-main: #1e293b;
+    --text-dim: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+/* Background Blobs */
+.glass-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.shape {
+    position: absolute;
+    filter: blur(80px);
+    opacity: 0.4;
+    border-radius: 50%;
+    animation: float 20s infinite alternate;
+}
+
+.blob1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary);
+    top: -10%;
+    left: -10%;
+}
+
+.blob2 {
+    width: 300px;
+    height: 300px;
+    background: var(--secondary);
+    bottom: -10%;
+    right: -5%;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate(100px, 50px) rotate(30deg);
+    }
+}
+
+/* Controls */
+.top-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.control-btn {
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.control-btn:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Dashboard Layout */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    perspective: 1200px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* 3D Glass Cards */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 25px;
+    transform-style: preserve-3d;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+    transform: translateY(-10px) rotateX(4deg);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary);
+}
+
+.wide {
+    grid-column: span 1;
+}
+
+@media (min-width: 1024px) {
+    .wide {
+        grid-column: span 2;
+    }
+}
+
+/* Typography & Inputs */
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--text-main);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Score Circle */
+.score-container {
+    position: relative;
+    width: 160px;
+    margin: 0 auto;
+}
+
+.score-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+#scoreValue {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+svg circle {
+    fill: none;
+    stroke-width: 15;
+    stroke-linecap: round;
+}
+
+svg circle.bg {
+    stroke: rgba(255, 255, 255, 0.05);
+}
+
+svg circle.progress {
+    stroke: var(--primary);
+    transition: stroke-dashoffset 1s ease;
+}
+
+/* Charts & Stats */
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    height: 180px;
+    gap: 12px;
+    padding-top: 20px;
+}
+
+.bar {
+    flex: 1;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    transition: height 1s ease;
+}
+
+.bar::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    opacity: 0.7;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat-tile {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.val {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.lab {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+/* Lists & Utils */
+.scroll-area {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.expense-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid var(--primary);
+}
+
+.empty-msg {
+    text-align: center;
+    opacity: 0.5;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+.progress-bar-3d {
+    width: 100%;
+    height: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    width: 0%;
+    transition: 1s;
+}
+
+/* =========================
+   ML ANOMALY ANIMATION
+========================= */
+
+.anomaly {
+    border-left: 4px solid #f43f5e !important;
+    animation: pulse 1.5s infinite;
+    position: relative;
+}
+
+.anomaly::after {
+    content: "⚠️ Anomaly";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #f43f5e;
+    color: white;
+    font-size: 0.55rem;
+    padding: 3px 6px;
+    border-radius: 10px;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 rgba(244, 63, 94, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(244, 63, 94, 0.9);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(244, 63, 94, 0.7);
+    }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProVision | 3D Financial Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-bg">
+        <div class="shape blob1"></div>
+        <div class="shape blob2"></div>
+        <div class="shape blob3"></div>
+    </div>
+
+    <div class="top-controls">
+        <button id="themeToggle" class="control-btn">🌓 Toggle Mode</button>
+        <button id="exportBtn" class="control-btn">📥 Export CSV</button>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="hero-title">💰 ProVision</h1>
+            <p class="subtitle">Next-Gen Expense Intelligence</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>🎯 Health Score</h2>
+                    <div class="score-container">
+                        <svg viewBox="0 0 200 200">
+                            <circle class="bg" cx="100" cy="100" r="90" />
+                            <circle id="scoreCircle" class="progress" cx="100" cy="100" r="90" stroke-dasharray="565"
+                                stroke-dashoffset="565" transform="rotate(-90 100 100)" />
+                        </svg>
+                        <div class="score-text">
+                            <span id="scoreValue">0</span><small>%</small>
+                        </div>
+                    </div>
+                    <div id="scoreDescription" class="status-msg"></div>
+                </div>
+            </section>
+
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>➕ New Entry</h2>
+                    <form id="expenseForm">
+                        <input type="number" id="amount" placeholder="Amount (₹)" required>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Food">🍔 Food</option>
+                            <option value="Transport">🚗 Transport</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Bills">💡 Bills</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Health">💊 Health</option>
+                            <option value="Education">📚 Education</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                        <input type="text" id="description" placeholder="Description" required>
+                        <input type="date" id="date" required>
+                        <button type="submit" class="btn-primary">Add Expense</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>📈 Insights</h2>
+                    <div class="stats-grid">
+                        <div class="stat-tile"><span class="val" id="totalSpent">₹0</span><span class="lab">Total
+                                Spent</span></div>
+                        <div class="stat-tile"><span class="val" id="avgDaily">₹0</span><span class="lab">Daily
+                                Avg</span></div>
+                        <div class="stat-tile"><span class="val" id="transactionCount">0</span><span
+                                class="lab">Transactions</span></div>
+                        <div class="stat-tile"><span class="val highlight" id="topCategory">-</span><span
+                                class="lab">Main Category</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>🚨 Budget Watch</h2>
+                    <div id="alertsContainer" class="scroll-area">
+                        <p class="empty-msg">Scanning budgets...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card 3d-effect wide">
+                <div class="card-content">
+                    <h2>📊 Category Distribution</h2>
+                    <div class="chart-wrapper">
+                        <div id="barChart" class="bar-chart"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="card 3d-effect wide">
+                <div class="card-content">
+                    <h2>🔮 ML Spending Forecast (Next 7 Days)</h2>
+                    <div id="predictionChart" class="bar-chart"></div>
+                </div>
+            </section>
+
+
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>📝 History</h2>
+                    <div id="expenseList" class="expense-list scroll-area">
+                        <p class="empty-msg">No data yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>🏆 Goal</h2>
+                    <form id="goalForm">
+                        <input type="text" id="goalName" placeholder="Goal Name" required>
+                        <input type="number" id="goalAmount" placeholder="Target ₹" required>
+                        <button type="submit" class="btn-secondary">Set Goal</button>
+                    </form>
+                    <div id="goalTracker" class="goal-viz" style="display:none; margin-top: 15px;">
+                        <h4 id="goalTitle"></h4>
+                        <div class="progress-bar-3d">
+                            <div id="goalProgress" class="fill"></div>
+                        </div>
+                        <p id="goalText" style="text-align: center; font-size: 0.8rem; margin-top: 5px;"></p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card 3d-effect">
+                <div class="card-content">
+                    <h2>💡 Advice</h2>
+                    <div id="recommendationsContainer" class="rec-list">
+                        <p class="empty-msg">Tracking required...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
